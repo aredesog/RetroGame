@@ -45,4 +45,14 @@ export const pedidoApi = {
     return (await api.post('/Pedido', dados)).data.data
   },
   listarMeus: async () => (await api.get('/Pedido/meus')).data.data,
+  listar: async (idSituacao) => (await api.get('/Pedido', {
+    params: idSituacao ? { idSituacao } : undefined,
+  })).data.data,
+  buscarPorId: async (id) => (await api.get(`/Pedido/${id}`)).data.data,
+  alterarSituacao: async (id, idSituacao) =>
+    (await api.put(`/Pedido/${id}/situacao`, { idSituacao })).data.data,
+}
+
+export const situacaoPedidoApi = {
+  listar: async () => (await api.get('/SituacaoPedido')).data.data,
 }
