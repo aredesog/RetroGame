@@ -7,6 +7,7 @@ import Login from './pages/Login/Login.jsx'
 import Cadastro from './pages/Cadastro/Cadastro.jsx'
 import Carrinho from './pages/Carrinho/Carrinho.jsx'
 import MeusPedidos from './pages/MeusPedidos/MeusPedidos.jsx'
+import DetalhePedido from './pages/MeusPedidos/DetalhePedido.jsx'
 import RotaProtegida from './components/RotaProtegida.jsx'
 import Plataforma from './pages/Auxiliares/Plataforma.jsx'
 import Jogos from './pages/Administracao/Jogos.jsx'
@@ -26,6 +27,7 @@ export default function App() {
         <Route element={<RotaProtegida />}>
           <Route path="/carrinho" element={<Carrinho />} />
           <Route path="/meus-pedidos" element={<MeusPedidos />} />
+          <Route path="/meus-pedidos/:id" element={<DetalhePedido />} />
         </Route>
         <Route path="/admin" element={<RotaProtegida somenteAdministrador />}>
           <Route path="jogos" element={<Jogos />} />

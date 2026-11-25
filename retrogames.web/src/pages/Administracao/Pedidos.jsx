@@ -95,7 +95,7 @@ export default function Pedidos() {
                 const alterado = Number(valorSelecionado) !== pedido.idSituacao
                 return (
                   <tr key={pedido.id}>
-                    <td><Link to={`/meus-pedidos/${pedido.id}`}>#{pedido.id}</Link></td>
+                    <td><Link to={`/meus-pedidos/${pedido.id}`} state={{ origemAdmin: true }}>#{pedido.id}</Link></td>
                     <td><time dateTime={pedido.data}>{formatarDataHora(pedido.data)}</time></td>
                     <td>{pedido.nomeUsuario}</td>
                     <td>{formatarPreco(pedido.total)}</td>
