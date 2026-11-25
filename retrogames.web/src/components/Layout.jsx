@@ -4,6 +4,7 @@ import { obterMensagemErro } from '../api/erros'
 import useAutenticacao from '../hooks/useAutenticacao'
 import useCarrinho from '../hooks/useCarrinho'
 import { MensagemErro } from './MensagensEstado'
+import logo from '../assets/logo.svg'
 
 export default function Layout() {
   const { usuario, carregando, estaAutenticado, ehAdministrador, sair } = useAutenticacao()
@@ -30,8 +31,9 @@ export default function Layout() {
     <>
       <nav className="navbar navbar-expand-md navbar-dark bg-dark">
         <div className="container">
-          <Link className="navbar-brand fw-bold" to="/">
-            RetroGames
+          <Link className="navbar-brand fw-bold d-flex align-items-center gap-2" to="/">
+            <img src={logo} alt="" width="32" height="32" />
+            <span>RetroGames</span>
           </Link>
 
           {/* Em tela estreita, os links somem e aparece este botão */}
