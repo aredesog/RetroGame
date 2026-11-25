@@ -75,6 +75,8 @@ export default function Layout() {
                   <ul className="dropdown-menu">
                     <li><NavLink className="dropdown-item" to="/admin/jogos">Jogos</NavLink></li>
                     <li><NavLink className="dropdown-item" to="/admin/plataformas">Plataformas</NavLink></li>
+                    <li><NavLink className="dropdown-item" to="/admin/generos">Gêneros</NavLink></li>
+                    <li><NavLink className="dropdown-item" to="/admin/pedidos">Pedidos</NavLink></li>
                   </ul>
                 </li>
               )}

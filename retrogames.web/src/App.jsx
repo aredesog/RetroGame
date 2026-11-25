@@ -11,6 +11,7 @@ import RotaProtegida from './components/RotaProtegida.jsx'
 import Plataforma from './pages/Auxiliares/Plataforma.jsx'
 import Jogos from './pages/Administracao/Jogos.jsx'
 import FormularioJogo from './pages/Administracao/FormularioJogo.jsx'
+import Genero from './pages/Auxiliares/Genero.jsx'
 
 export default function App() {
   return (
@@ -30,6 +31,7 @@ export default function App() {
           <Route path="jogos/novo" element={<FormularioJogo key="novo" />} />
           <Route path="jogos/:id/editar" element={<FormularioJogo key="editar" />} />
           <Route path="plataformas" element={<Plataforma />} />
+          <Route path="generos" element={<Genero />} />
         </Route>
         <Route path="*" element={<NaoEncontrada />} />
       </Route>

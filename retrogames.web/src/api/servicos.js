@@ -21,6 +21,10 @@ export const plataformaApi = {
 
 export const generoApi = {
   listar: async () => (await api.get('/Genero')).data.data,
+  buscarPorId: async (id) => (await api.get(`/Genero/${id}`)).data.data,
+  inserir: async (dados) => (await api.post('/Genero', dados)).data.data,
+  alterar: async (id, dados) => (await api.put(`/Genero/${id}`, dados)).data.data,
+  excluir: async (id) => (await api.delete(`/Genero/${id}`)).data.data,
 }
 
 export const condicaoJogoApi = {
