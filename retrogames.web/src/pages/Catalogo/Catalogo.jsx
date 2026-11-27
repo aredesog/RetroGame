@@ -4,6 +4,7 @@ import { obterMensagemErro } from '../../api/erros'
 import { generoApi, jogoApi, plataformaApi } from '../../api/servicos'
 import CardJogo from '../../components/CardJogo'
 import { Carregando, EstadoVazio, MensagemErro } from '../../components/MensagensEstado'
+import HeroRetro from '../../components/HeroRetro'
 import Paginacao from '../../components/Paginacao'
 
 const TAMANHO_PAGINA = 12
@@ -104,7 +105,10 @@ export default function Catalogo() {
 
   return (
     <>
-      <h1 className="h3 mb-4">Catálogo</h1>
+      <HeroRetro />
+
+      {/* id="catalogo": destino do botão "Escolher jogo" do banner */}
+      <h1 className="h3 mb-4" id="catalogo">Catálogo</h1>
 
       <form className="row g-2 mb-4" onSubmit={aoBuscar}>
         <div className="col-12 col-md-5">

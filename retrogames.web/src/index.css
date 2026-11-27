@@ -1,7 +1,74 @@
-/* Ajustes que o Bootstrap não cobre. */
+/* =========================================================================
+   Identidade visual do RetroGames: "console retrô" 8/16 bits.
+   Tudo parte das variáveis abaixo, que sobrescrevem as do Bootstrap.
+   O tema escuro do Bootstrap é ligado no index.html (data-bs-theme="dark").
+   ========================================================================= */
+
+:root,
+[data-bs-theme='dark'] {
+  /* Paleta da loja */
+  --rg-noite: #14112b;          /* fundo da página */
+  --rg-painel: #1f1a45;         /* cartões, menus, formulários */
+  --rg-painel-2: #2a2560;       /* destaques e hover */
+  --rg-contorno: #0a0818;       /* "tinta" dos contornos em pixel */
+  --rg-texto: #ece9ff;
+  --rg-texto-suave: #b9b3e0;
+  --rg-amarelo: #ffcc33;        /* ação principal (moeda) */
+  --rg-amarelo-claro: #ffdb66;
+  --rg-ciano: #3fd0ff;          /* links */
+  --rg-vermelho: #ff4d5e;       /* excluir e erros */
+  --rg-verde: #4ade80;          /* sucesso */
+  --rg-roxo: #7b5cff;
+
+  --rg-fonte-pixel: 'Press Start 2P', ui-monospace, monospace;
+  --rg-fonte-texto: 'Rubik', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --rg-sombra-pixel: 4px 4px 0 var(--rg-contorno);
+
+  /* Bootstrap */
+  --bs-body-bg: var(--rg-noite);
+  --bs-body-color: var(--rg-texto);
+  --bs-body-font-family: var(--rg-fonte-texto);
+  --bs-secondary-color: var(--rg-texto-suave);
+  --bs-tertiary-bg: var(--rg-painel);
+  --bs-secondary-bg: var(--rg-painel-2);
+  --bs-border-color: #3d3680;
+  --bs-border-radius: 0;
+  --bs-border-radius-sm: 0;
+  --bs-border-radius-lg: 0;
+  --bs-border-radius-pill: 0;
+  --bs-link-color: var(--rg-ciano);
+  --bs-link-color-rgb: 63, 208, 255;
+  --bs-link-hover-color: #8fe3ff;
+  --bs-link-hover-color-rgb: 143, 227, 255;
+  --bs-primary: var(--rg-amarelo);
+  --bs-primary-rgb: 255, 204, 51;
+  --bs-danger: var(--rg-vermelho);
+  --bs-danger-rgb: 255, 77, 94;
+  --bs-success: var(--rg-verde);
+  --bs-success-rgb: 74, 222, 128;
+  --bs-focus-ring-color: rgba(63, 208, 255, 0.5);
+}
+
+/* ---------- Base ---------- */
 
 body {
   min-height: 100vh;
+  background-color: var(--rg-noite);
+  /* grade sutil, lembra papel quadriculado de sprite */
+  background-image:
+    linear-gradient(rgba(123, 92, 255, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(123, 92, 255, 0.06) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* Linhas de TV de tubo por cima de tudo. pointer-events: none → não atrapalha cliques. */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2000;
+  background: repeating-linear-gradient(to bottom, rgba(0, 0, 0, 0.12) 0 1px, transparent 1px 3px);
 }
 
 #root {
@@ -10,10 +77,540 @@ body {
   flex-direction: column;
 }
 
-.card-jogo {
-  transition: box-shadow 0.15s ease-in-out;
+/* Fonte pixelada só em títulos curtos: em texto longo ela cansa a leitura. */
+h1, .h1, h2, .h2, h3, .h3, h4, .h4, h5, .h5 {
+  font-family: var(--rg-fonte-pixel);
+  line-height: 1.5;
+  letter-spacing: 0.02em;
+}
+h1, .h1 { font-size: 1.4rem; }
+h2, .h2 { font-size: 1.15rem; }
+h3, .h3 { font-size: 1.1rem; }
+h4, .h4 { font-size: 0.95rem; }
+h5, .h5 { font-size: 0.85rem; }
+
+.pixel-art {
+  display: inline-block;
+  vertical-align: middle;
+  user-select: none;
 }
 
+/* Foco sempre visível ao navegar com Tab (acessibilidade). */
+:focus-visible {
+  outline: 3px solid var(--rg-ciano) !important;
+  outline-offset: 2px;
+}
+
+/* ---------- Botões: quadrados, com sombra em degrau, "afundam" ao clicar ---------- */
+
+.btn {
+  --bs-btn-font-weight: 600;
+  border-width: 3px;
+  box-shadow: var(--rg-sombra-pixel);
+  transition: transform 0.05s steps(1), box-shadow 0.05s steps(1);
+}
+.btn:active:not(:disabled),
+.btn.active {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0 var(--rg-contorno);
+}
+.btn:disabled,
+.btn.disabled {
+  box-shadow: none;
+}
+.btn-link,
+.btn-close,
+.navbar-toggler,
+.nav-link,
+.dropdown-toggle.nav-link {
+  box-shadow: none !important;
+  transform: none !important;
+}
+
+/* Ação principal: sempre amarelo "moeda" com texto escuro (contraste alto). */
+.btn-primary {
+  --bs-btn-color: var(--rg-contorno);
+  --bs-btn-bg: var(--rg-amarelo);
+  --bs-btn-border-color: var(--rg-contorno);
+  --bs-btn-hover-color: var(--rg-contorno);
+  --bs-btn-hover-bg: var(--rg-amarelo-claro);
+  --bs-btn-hover-border-color: var(--rg-contorno);
+  --bs-btn-active-color: var(--rg-contorno);
+  --bs-btn-active-bg: #e6b42a;
+  --bs-btn-active-border-color: var(--rg-contorno);
+  --bs-btn-disabled-color: #3b375c;
+  --bs-btn-disabled-bg: #8f8aa8;
+  --bs-btn-disabled-border-color: var(--rg-contorno);
+}
+.btn-outline-primary {
+  --bs-btn-color: var(--rg-amarelo);
+  --bs-btn-border-color: var(--rg-amarelo);
+  --bs-btn-hover-color: var(--rg-contorno);
+  --bs-btn-hover-bg: var(--rg-amarelo);
+  --bs-btn-hover-border-color: var(--rg-amarelo);
+  --bs-btn-active-color: var(--rg-contorno);
+  --bs-btn-active-bg: var(--rg-amarelo);
+  --bs-btn-active-border-color: var(--rg-amarelo);
+}
+/* Excluir: sempre vermelho, em todas as telas. */
+.btn-danger {
+  --bs-btn-color: #fff;
+  --bs-btn-bg: #d92d40;
+  --bs-btn-border-color: var(--rg-contorno);
+  --bs-btn-hover-color: #fff;
+  --bs-btn-hover-bg: var(--rg-vermelho);
+  --bs-btn-hover-border-color: var(--rg-contorno);
+  --bs-btn-active-bg: #b8202f;
+}
+.btn-outline-danger {
+  --bs-btn-color: var(--rg-vermelho);
+  --bs-btn-border-color: var(--rg-vermelho);
+  --bs-btn-hover-bg: var(--rg-vermelho);
+  --bs-btn-hover-border-color: var(--rg-vermelho);
+  --bs-btn-hover-color: #fff;
+}
+.btn-outline-secondary,
+.btn-secondary {
+  --bs-btn-color: var(--rg-texto);
+  --bs-btn-border-color: #5a52a8;
+  --bs-btn-hover-bg: var(--rg-painel-2);
+  --bs-btn-hover-color: var(--rg-texto);
+  --bs-btn-hover-border-color: #7b72d1;
+}
+.btn-secondary {
+  --bs-btn-bg: var(--rg-painel-2);
+}
+
+/* ---------- Cartões, formulários, tabelas, alertas ---------- */
+
+.card {
+  --bs-card-bg: var(--rg-painel);
+  --bs-card-border-color: var(--rg-contorno);
+  --bs-card-border-width: 3px;
+  box-shadow: 6px 6px 0 rgba(10, 8, 24, 0.75);
+}
+
+.form-control,
+.form-select {
+  background-color: #17133a;
+  border: 2px solid #4a428f;
+}
+.form-control:focus,
+.form-select:focus {
+  background-color: #17133a;
+  border-color: var(--rg-ciano);
+  box-shadow: 0 0 0 3px rgba(63, 208, 255, 0.3);
+}
+.form-label {
+  font-weight: 600;
+}
+.input-group-text {
+  background-color: var(--rg-painel-2);
+  border: 2px solid #4a428f;
+}
+
+.table {
+  --bs-table-bg: var(--rg-painel);
+  --bs-table-striped-bg: #241e52;
+  --bs-table-hover-bg: var(--rg-painel-2);
+  --bs-table-border-color: #3d3680;
+  border: 3px solid var(--rg-contorno);
+}
+.table > thead th {
+  font-family: var(--rg-fonte-pixel);
+  font-size: 0.65rem;
+  color: var(--rg-amarelo);
+  background-color: #191540;
+}
+
+.alert {
+  border-width: 3px;
+  box-shadow: var(--rg-sombra-pixel);
+}
+
+/* Etiquetas: quadradas e com texto legível no fundo escuro. */
+.badge {
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+.badge.text-bg-light {
+  background-color: var(--rg-painel-2) !important;
+  color: var(--rg-texto) !important;
+  border-color: #4a428f !important;
+}
+.badge.text-bg-secondary {
+  background-color: #3d3680 !important;
+  color: var(--rg-texto) !important;
+}
+
+/* Paginação com cara de botões de console. */
+.pagination {
+  --bs-pagination-bg: var(--rg-painel);
+  --bs-pagination-color: var(--rg-texto);
+  --bs-pagination-border-color: var(--rg-contorno);
+  --bs-pagination-border-width: 3px;
+  --bs-pagination-hover-bg: var(--rg-painel-2);
+  --bs-pagination-hover-color: var(--rg-amarelo);
+  --bs-pagination-active-bg: var(--rg-amarelo);
+  --bs-pagination-active-color: var(--rg-contorno);
+  --bs-pagination-active-border-color: var(--rg-contorno);
+  --bs-pagination-disabled-bg: #17133a;
+  --bs-pagination-disabled-color: #6d6797;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.page-link {
+  font-family: var(--rg-fonte-pixel);
+  font-size: 0.7rem;
+  padding: 0.6rem 0.8rem;
+}
+
+/* ---------- Menu e rodapé ---------- */
+
+.navbar-retro {
+  background-color: #0e0b24;
+  border-bottom: 4px solid var(--rg-contorno);
+  box-shadow: 0 4px 0 var(--rg-roxo);
+  margin-bottom: 4px;
+}
+.navbar-retro .navbar-brand {
+  font-family: var(--rg-fonte-pixel);
+  font-size: 0.95rem;
+  color: var(--rg-amarelo);
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  text-shadow: 2px 2px 0 var(--rg-contorno);
+}
+.navbar-retro .navbar-brand img {
+  filter: drop-shadow(2px 2px 0 var(--rg-contorno));
+}
+.navbar-retro .nav-link {
+  color: var(--rg-texto);
+  font-weight: 600;
+  padding: 0.6rem 0.8rem;
+}
+.navbar-retro .nav-link:hover,
+.navbar-retro .nav-link.active {
+  color: var(--rg-amarelo);
+}
+/* Seta de "selecionado" no estilo menu de jogo. */
+.navbar-retro .nav-link.active::before {
+  content: '▶ ';
+  font-size: 0.7em;
+}
+.navbar-retro .dropdown-menu {
+  --bs-dropdown-bg: var(--rg-painel);
+  --bs-dropdown-border-color: var(--rg-contorno);
+  --bs-dropdown-border-width: 3px;
+  --bs-dropdown-link-hover-bg: var(--rg-painel-2);
+  --bs-dropdown-link-active-bg: var(--rg-amarelo);
+  --bs-dropdown-link-active-color: var(--rg-contorno);
+  box-shadow: var(--rg-sombra-pixel);
+}
+.badge-carrinho {
+  background-color: var(--rg-amarelo);
+  color: var(--rg-contorno);
+  font-family: var(--rg-fonte-pixel);
+  font-size: 0.6rem;
+}
+
+.rodape-retro {
+  margin-top: 2rem;
+  background-color: #0e0b24;
+  color: var(--rg-texto-suave);
+}
+/* Faixa de chão em pixel: grama + blocos de terra, só com gradientes. */
+.rodape-chao,
+.hero-chao {
+  height: 28px;
+  background:
+    linear-gradient(var(--rg-verde) 0 6px, #16a34a 6px 10px, transparent 10px),
+    repeating-linear-gradient(90deg, #6b3f22 0 26px, #4a2a16 26px 28px),
+    #6b3f22;
+  border-top: 3px solid var(--rg-contorno);
+}
+.rodape-texto {
+  font-family: var(--rg-fonte-pixel);
+  font-size: 0.6rem;
+  line-height: 2;
+}
+
+/* ---------- Banner do catálogo ---------- */
+
+.hero-retro {
+  position: relative;
+  overflow: hidden;
+  border: 4px solid var(--rg-contorno);
+  box-shadow: 8px 8px 0 rgba(10, 8, 24, 0.75);
+  background:
+    radial-gradient(circle at 80% 20%, rgba(255, 204, 51, 0.25), transparent 30%),
+    linear-gradient(180deg, #2b1f6e 0%, #5b3fb8 55%, #ff8a5c 100%);
+  min-height: 340px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.hero-cenario {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  /* estrelinhas fixas */
+  background-image:
+    radial-gradient(2px 2px at 12% 18%, #fff 50%, transparent 51%),
+    radial-gradient(2px 2px at 34% 9%, #fff 50%, transparent 51%),
+    radial-gradient(2px 2px at 58% 22%, #fff 50%, transparent 51%),
+    radial-gradient(2px 2px at 72% 12%, #fff 50%, transparent 51%),
+    radial-gradient(2px 2px at 91% 30%, #fff 50%, transparent 51%),
+    radial-gradient(2px 2px at 24% 38%, #fff 50%, transparent 51%);
+}
+.hero-nuvem { position: absolute; opacity: 0.9; }
+.hero-nuvem-1 { top: 8%; left: 58%; animation: nuvem-anda 40s linear infinite alternate; }
+.hero-nuvem-2 { top: 34%; left: 72%; animation: nuvem-anda 55s linear infinite alternate-reverse; }
+.hero-nuvem-3 { top: 5%; left: 40%; opacity: 0.6; }
+.hero-estrela { position: absolute; top: 14%; right: 6%; animation: piscar 1.6s steps(2) infinite; }
+
+.hero-conteudo {
+  position: relative;
+  z-index: 1;
+  padding: 2rem 1.5rem 1rem;
+  max-width: 560px;
+}
+.hero-sobretitulo {
+  font-family: var(--rg-fonte-pixel);
+  font-size: 0.65rem;
+  color: var(--rg-ciano);
+  margin-bottom: 0.75rem;
+  text-shadow: 2px 2px 0 var(--rg-contorno);
+}
+.hero-titulo {
+  font-family: var(--rg-fonte-pixel);
+  font-size: clamp(1.5rem, 5vw, 2.6rem);
+  line-height: 1.3;
+  color: var(--rg-amarelo);
+  text-shadow: 4px 4px 0 var(--rg-contorno), 6px 6px 0 var(--rg-vermelho);
+  margin-bottom: 0.75rem;
+}
+.hero-texto {
+  font-size: 1.1rem;
+  font-weight: 500;
+  color: #fff;
+  text-shadow: 2px 2px 0 var(--rg-contorno);
+  margin-bottom: 1rem;
+}
+.hero-hud {
+  display: flex;
+  gap: 1.25rem;
+  font-family: var(--rg-fonte-pixel);
+  font-size: 0.6rem;
+  color: #fff;
+  margin-bottom: 1.1rem;
+}
+.hero-piscar {
+  font-family: var(--rg-fonte-pixel);
+  font-size: 0.6rem;
+  color: #fff;
+  text-shadow: 2px 2px 0 var(--rg-contorno);
+  margin: 1rem 0 0;
+  animation: piscar 1.2s steps(2) infinite;
+}
+.hero-turma {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: flex-end;
+  align-items: flex-end;
+  gap: 1.25rem;
+  padding: 0 2rem;
+  margin-top: -40px;
+}
+/* Sombra em degrau sob os personagens, para "pisarem" no chão. */
+.hero-personagem {
+  filter: drop-shadow(4px 4px 0 rgba(10, 8, 24, 0.55));
+}
+.hero-personagem { animation: pular 1s steps(2) infinite; }
+.hero-personagem-2 { animation-delay: 0.25s; }
+.hero-personagem-3 { animation-delay: 0.5s; }
+.hero-personagem-4 { animation-delay: 0.75s; }
+
+@media (min-width: 992px) {
+  .hero-turma {
+    position: absolute;
+    right: 3rem;
+    bottom: 28px;
+    margin-top: 0;
+    padding: 0;
+  }
+}
+
+/* ---------- Cartões de jogo em forma de cartucho ---------- */
+
+.card-jogo {
+  transition: transform 0.12s steps(2);
+  overflow: hidden;
+}
 .card-jogo:hover {
-  box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
+  transform: translateY(-4px);
+}
+.capa-cartucho {
+  --cor-etiqueta: var(--rg-amarelo);
+  background: linear-gradient(180deg, #6b6f8a 0 85%, #4a4d66 85%);
+  border-bottom: 3px solid var(--rg-contorno);
+  padding: 14px 18px 0;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+}
+.capa-etiqueta {
+  background-color: #f5f1e6;
+  border: 3px solid var(--rg-contorno);
+  border-top: 10px solid var(--cor-etiqueta);
+  min-height: 96px;
+  padding: 0.6rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  /* listras na base da etiqueta */
+  background-image: repeating-linear-gradient(90deg, var(--cor-etiqueta) 0 8px, transparent 8px 12px);
+  background-size: 100% 6px;
+  background-repeat: no-repeat;
+  background-position: bottom;
+}
+.capa-sigla {
+  font-family: var(--rg-fonte-pixel);
+  font-size: 1.6rem;
+  color: var(--rg-contorno);
+  text-shadow: 3px 3px 0 var(--cor-etiqueta);
+}
+.capa-plataforma {
+  font-family: var(--rg-fonte-pixel);
+  font-size: 0.5rem;
+  color: #3b375c;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+.capa-contatos {
+  height: 14px;
+  margin: 6px 10px 0;
+  background: repeating-linear-gradient(90deg, #c9a227 0 6px, transparent 6px 10px);
+}
+.capa-cartucho-grande .capa-etiqueta { min-height: 200px; }
+.capa-cartucho-grande .capa-sigla { font-size: 3rem; }
+.capa-cartucho-grande .capa-plataforma { font-size: 0.65rem; }
+
+/* Nome do jogo no cartão: fonte de texto, porque nomes longos ficam ilegíveis na pixelada. */
+.titulo-jogo {
+  font-family: var(--rg-fonte-texto);
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: 0;
+}
+.preco-retro {
+  font-family: var(--rg-fonte-pixel);
+  font-size: 0.8rem;
+  color: var(--rg-amarelo);
+  text-shadow: 2px 2px 0 var(--rg-contorno);
+}
+.selo-esgotado {
+  font-family: var(--rg-fonte-pixel);
+  font-size: 0.55rem;
+  background-color: var(--rg-vermelho);
+  color: #fff;
+  border: 2px solid var(--rg-contorno);
+  padding: 0.3rem 0.45rem;
+}
+
+/* ---------- Estados (carregando, vazio, erro) e página 404 ---------- */
+
+.estado-retro {
+  text-align: center;
+  padding: 3rem 1rem;
+}
+.estado-retro p {
+  color: var(--rg-texto-suave);
+}
+/* Moldura atrás do personagem: o contorno escuro dele não some no fundo escuro. */
+.estado-retro > .pixel-art {
+  background-color: var(--rg-painel-2);
+  padding: 14px;
+  border: 3px solid var(--rg-contorno);
+  box-shadow: var(--rg-sombra-pixel);
+  box-sizing: content-box;
+}
+.moeda-girando {
+  animation: girar-moeda 0.8s steps(4) infinite;
+}
+.estado-retro .game-over {
+  font-family: var(--rg-fonte-pixel);
+  font-size: clamp(1.6rem, 6vw, 2.6rem);
+  color: var(--rg-vermelho);
+  text-shadow: 4px 4px 0 var(--rg-contorno);
+}
+
+/* ---------- Animações ---------- */
+
+@keyframes pular {
+  50% { transform: translateY(-6px); }
+}
+@keyframes piscar {
+  50% { opacity: 0; }
+}
+@keyframes girar-moeda {
+  25% { transform: scaleX(0.6); }
+  50% { transform: scaleX(0.15); }
+  75% { transform: scaleX(0.6); }
+}
+@keyframes nuvem-anda {
+  from { transform: translateX(-30px); }
+  to { transform: translateX(30px); }
+}
+
+/* Quem pediu menos movimento no sistema não vê animação nenhuma. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+.capa-cartucho-grande {
+  height: 100%;
+  min-height: 260px;
+  border-bottom: 0;
+  border-right: 3px solid var(--rg-contorno);
+}
+@media (max-width: 767.98px) {
+  .capa-cartucho-grande {
+    border-right: 0;
+    border-bottom: 3px solid var(--rg-contorno);
+  }
+}
+
+/* Celular e tablet: o texto ocupa a largura toda, então as nuvens não podem passar por cima dele. */
+@media (max-width: 991.98px) {
+  .hero-nuvem-2,
+  .hero-nuvem-3,
+  .hero-estrela {
+    display: none;
+  }
+  .hero-nuvem-1 {
+    top: 2%;
+    left: auto;
+    right: 3%;
+    opacity: 0.45;
+  }
+}
+
+/* Celular e tablet: os personagens ficam abaixo do texto, centralizados e um pouco menores. */
+@media (max-width: 991.98px) {
+  .hero-turma {
+    margin-top: 0.5rem;
+    justify-content: center;
+  }
+  .hero-personagem {
+    max-height: 92px;
+  }
 }
