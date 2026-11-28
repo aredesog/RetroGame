@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" role="img" aria-labelledby="tituloLogo">
+  <title id="tituloLogo">RetroGames</title>
+  <rect width="40" height="40" rx="10" fill="#24113f"/>
+  <path d="M10 12h20v16H10z" fill="#ffcf56"/>
+  <path d="M14 16h4v4h-4zm8 0h4v4h-4zM17 23h6v2h-6z" fill="#24113f"/>
+  <path d="M7 17h3v6H7zm23 0h3v6h-3z" fill="#ff6b5f"/>
+</svg>
