@@ -5,7 +5,6 @@ import { jogoApi } from '../../api/servicos'
 import { Carregando, MensagemErro } from '../../components/MensagensEstado'
 import useCarrinho from '../../hooks/useCarrinho'
 import { formatarPreco } from '../../lib/formato'
-import CapaCartucho from '../../components/CapaCartucho'
 
 export default function DetalheJogo() {
   const { id } = useParams() // o número de /jogos/:id
@@ -77,56 +76,51 @@ export default function DetalheJogo() {
       {voltar}
 
       <div className="card">
-        <div className="row g-0">
-          <div className="col-md-4">
-            <CapaCartucho nome={jogo.nome} nomePlataforma={jogo.nomePlataforma} grande />
+        <div className="card-body">
+          <span className="badge text-bg-secondary mb-2">{jogo.nomePlataforma}</span>
+          <h1 className="h3">{jogo.nome}</h1>
+          <p className="text-muted">
+            {jogo.anoLancamento} · {jogo.descricaoCondicao}
+          </p>
+
+          <div className="mb-3">
+            {jogo.generos.map((genero) => (
+              <span key={genero.id} className="badge rounded-pill text-bg-light border me-1">
+                {genero.nome}
+              </span>
+            ))}
           </div>
-          <div className="card-body col-md-8">
-            <span className="badge text-bg-secondary mb-2">{jogo.nomePlataforma}</span>
-            <h1 className="h3">{jogo.nome}</h1>
-            <p className="text-muted">
-              {jogo.anoLancamento} · {jogo.descricaoCondicao}
+
+          {/* ds_jogo é opcional: sem descrição, o parágrafo simplesmente não aparece */}
+          {jogo.descricao && <p>{jogo.descricao}</p>}
+
+          <p className="h4 fw-bold mb-1">{formatarPreco(jogo.preco)}</p>
+          {!esgotado && (
+            <p className="text-muted small mb-3">
+              {jogo.estoque} {jogo.estoque === 1 ? 'unidade' : 'unidades'} em estoque
             </p>
-
-            <div className="mb-3">
-              {jogo.generos.map((genero) => (
-                <span key={genero.id} className="badge text-bg-light border me-1">
-                  {genero.nome}
-                </span>
-              ))}
-            </div>
-
-            {/* ds_jogo é opcional: sem descrição, o parágrafo simplesmente não aparece */}
-            {jogo.descricao && <p>{jogo.descricao}</p>}
-
-            <p className="preco-retro fs-5 mb-1">{formatarPreco(jogo.preco)}</p>
-            {!esgotado && (
-              <p className="text-muted small mb-3">
-                {jogo.estoque} {jogo.estoque === 1 ? 'unidade' : 'unidades'} em estoque
-              </p>
+          )}
+          <button
+            className="btn btn-primary"
+            type="button"
+            disabled={esgotado || !jogo.ativo || limiteAtingido}
+            onClick={() => {
+              adicionar(jogo)
+              setIdAdicionado(jogo.id)
+            }}
+          >
+            {esgotado ? 'Esgotado' : jogo.ativo ? 'Adicionar ao carrinho' : 'Indisponível'}
+          </button>
+          {!esgotado && jogo.ativo && limiteAtingido && (
+            <p className="text-muted small mt-2 mb-0">Limite de quantidade atingido no carrinho.</p>
+          )}
+          <div role="status">
+            {idAdicionado === jogo.id && (
+              <div className="alert alert-success mt-3 mb-0">
+                Adicionado ao carrinho. <Link className="alert-link" to="/carrinho">Ver carrinho</Link>
+              </div>
             )}
-            <button
-              className="btn btn-primary"
-              type="button"
-              disabled={esgotado || !jogo.ativo || limiteAtingido}
-              onClick={() => {
-                adicionar(jogo)
-                setIdAdicionado(jogo.id)
-              }}
-            >
-              {esgotado ? 'Esgotado' : jogo.ativo ? 'Adicionar ao carrinho' : 'Indisponível'}
-            </button>
-            {!esgotado && jogo.ativo && limiteAtingido && (
-              <p className="text-muted small mt-2 mb-0">Limite de quantidade atingido no carrinho.</p>
-            )}
-            <div role="status">
-              {idAdicionado === jogo.id && (
-                <div className="alert alert-success mt-3 mb-0">
-                  Adicionado ao carrinho. <Link className="alert-link" to="/carrinho">Ver carrinho</Link>
-                </div>
-              )}
-            </div>
-        </div>
+          </div>
         </div>
       </div>
     </>
