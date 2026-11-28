@@ -12,17 +12,17 @@ Como visitante, quero criar uma conta de cliente, para iniciar compras no RetroG
 
 Critérios de aceite: campos obrigatórios e válidos retornam `400/3`; e-mail duplicado retorna `409/106`; o cadastro cria perfil Cliente e inicia a sessão com `201`.
 
-## C02 — Carrinho
+## C02 — Menu do cliente
 
-Como cliente, quero adicionar e remover jogos do carrinho, para revisar minha compra antes de finalizá-la.
+Como cliente logado, quero ver no menu o Carrinho e Meus pedidos, para chegar rápido à minha compra e aos meus pedidos.
 
-Critérios de aceite: o carrinho funciona para usuário autenticado, mantém as quantidades dentro dos limites definidos e exibe subtotal, total e estado de estoque.
+Critérios de aceite: com sessão de cliente, o menu mostra Carrinho (com a quantidade de itens) e Meus pedidos; o cliente não vê o menu Administração; sem sessão, o menu mostra Entrar.
 
-## C03 — Visualização do carrinho
+## C03 — Carrinho
 
-Como cliente, quero visualizar meu carrinho, para conferir os jogos e quantidades escolhidos.
+Como cliente, quero adicionar, alterar e remover jogos do carrinho, para revisar minha compra antes de finalizá-la.
 
-Critérios de aceite: jogos, quantidades, preços atuais, subtotais e total são exibidos; o cliente pode alterar quantidade ou remover itens; jogo esgotado não pode ser finalizado.
+Critérios de aceite: o carrinho fica no navegador (localStorage) e a API não o conhece; jogo esgotado não pode ser adicionado; a quantidade de cada jogo vai de 1 a 10, sem passar do estoque; o carrinho exibe preço, subtotal e total; carrinho vazio mostra mensagem e link para o catálogo.
 
 ## C04 — Finalização da compra
 
@@ -62,4 +62,4 @@ Critérios de aceite: validação inválida retorna `400/3`; nome duplicado reto
 | Em andamento | Cartões com trabalho ativo |
 | Concluído | Código, revisão e verificação realizados |
 
-Responsabilidades: Pessoa 1 — banco, models, repositories e C04/C05; Pessoa 2 — API C01, C06, C07 e C08; Pessoa 3 — testes; Pessoa 4 — front do cliente C01, C02, C03 e C05; Pessoa 5 — front administrativo C06, C07, C08, identidade visual e documentação.
+Responsabilidades: Pessoa 1 — banco, models, repositories e C04/C05; Pessoa 2 — API C01, C06, C07 e C08; Pessoa 3 — testes; Pessoa 4 — front do cliente C01, C02, C03, C04 e C05; Pessoa 5 — front administrativo C06, C07, C08, identidade visual e documentação.
