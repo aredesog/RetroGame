@@ -4,7 +4,8 @@ import { obterMensagemErro } from '../api/erros'
 import useAutenticacao from '../hooks/useAutenticacao'
 import useCarrinho from '../hooks/useCarrinho'
 import { MensagemErro } from './MensagensEstado'
-import logo from '../assets/logo.svg'
+import PixelArt from './PixelArt'
+import { cartucho, coracao, moeda } from '../lib/sprites'
 
 export default function Layout() {
   const { usuario, carregando, estaAutenticado, ehAdministrador, sair } = useAutenticacao()
@@ -29,11 +30,11 @@ export default function Layout() {
 
   return (
     <>
-      <nav className="navbar navbar-expand-md navbar-dark bg-dark">
+      <nav className="navbar navbar-expand-md navbar-retro" data-bs-theme="dark">
         <div className="container">
-          <Link className="navbar-brand fw-bold d-flex align-items-center gap-2" to="/">
-            <img src={logo} alt="" width="32" height="32" />
-            <span>RetroGames</span>
+          <Link className="navbar-brand" to="/">
+            <PixelArt sprite={cartucho} altura={32} />
+            RetroGames
           </Link>
 
           {/* Em tela estreita, os links somem e aparece este botão */}
@@ -61,7 +62,7 @@ export default function Layout() {
                 <>
                   <li className="nav-item">
                     <NavLink className="nav-link" to="/carrinho">
-                      Carrinho <span className="badge text-bg-light" aria-label={`${quantidadeTotal} itens`}>{quantidadeTotal}</span>
+                      Carrinho <span className="badge badge-carrinho" aria-label={`${quantidadeTotal} itens`}>{quantidadeTotal}</span>
                     </NavLink>
                   </li>
                   <li className="nav-item">
@@ -77,8 +78,6 @@ export default function Layout() {
                   <ul className="dropdown-menu">
                     <li><NavLink className="dropdown-item" to="/admin/jogos">Jogos</NavLink></li>
                     <li><NavLink className="dropdown-item" to="/admin/plataformas">Plataformas</NavLink></li>
-                    <li><NavLink className="dropdown-item" to="/admin/generos">Gêneros</NavLink></li>
-                    <li><NavLink className="dropdown-item" to="/admin/pedidos">Pedidos</NavLink></li>
                   </ul>
                 </li>
               )}
@@ -92,7 +91,7 @@ export default function Layout() {
                   </button>
                 </div>
               ) : (
-                <NavLink className="nav-link text-light" to="/login">Entrar</NavLink>
+                <NavLink className="btn btn-primary btn-sm" to="/login">Entrar</NavLink>
               )
             )}
           </div>
@@ -104,9 +103,13 @@ export default function Layout() {
         <Outlet />
       </main>
 
-      <footer className="bg-light border-top py-3">
-        <div className="container text-center text-muted small">
-          RetroGames · Loja de jogos retrô usados
+      <footer className="rodape-retro">
+        <div className="rodape-chao" aria-hidden="true"></div>
+        <div className="container text-center py-3 rodape-texto">
+          <PixelArt sprite={coracao} altura={16} /> RetroGames · Loja de jogos retrô usados{' '}
+          <PixelArt sprite={moeda} altura={16} />
+          <br />
+          Personagens e ilustrações originais do grupo
         </div>
       </footer>
     </>
